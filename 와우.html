@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>학교 정보 안내 키오스크</title>
+    <style>
+        /* 기본 설정 및 세로 화면 최적화 */
+        body {
+            font-family: 'Malgun Gothic', '맑은 고딕', sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; /* 상단 정렬 */
+            height: 100vh;
+            overflow: auto;
+            color: #333;
+        }
+
+        /* 키오스크 화면 크기 및 중앙 컨테이너 */
+        .kiosk-container {
+            width: 100%;
+            max-width: 450px; /* 세로형 키오스크의 일반적인 폭을 가정 */
+            background-color: white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            height: 100vh;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 상단 헤더 */
+        .header {
+            background-color: #4CAF50; /* 학교를 상징하는 색상 */
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 1.8em;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 메인 메뉴 영역 */
+        .main-menu {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 20px;
+            gap: 15px; /* 버튼 간 간격 */
+            justify-content: center;
+            flex-grow: 1; /* 남은 공간을 채우도록 설정 */
+        }
+
+        /* 메뉴 버튼 스타일 */
+        .menu-button {
+            background-color: #ffffff;
+            border: 2px solid #ddd;
+            border-radius: 15px;
+            padding: 25px 15px;
+            width: calc(50% - 25px); /* 두 개의 버튼이 한 줄에 오도록 설정 */
+            aspect-ratio: 1 / 1; /* 정사각형 버튼 */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.1s, box-shadow 0.1s;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .menu-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .button-icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+            color: #4CAF50;
+        }
+
+        .button-text {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #333;
+        }
+
+        /* 공지사항/식단 영역 */
+        .info-section {
+            padding: 20px;
+            background-color: #e8eaf6;
+            margin-top: auto; /* 하단으로 밀어내기 */
+            border-top: 5px solid #3f51b5;
+        }
+
+        .info-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #3f51b5;
+        }
+
+        .info-content {
+            background-color: white;
+            padding: 15px;
+            border-radius: 10px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+<div class="kiosk-container">
+    <div class="header">
+        🏫 OOO 학교 정보 키오스크
+    </div>
+
+    <div class="main-menu">
+        <div class="menu-button" onclick="alert('행사 달력 페이지로 이동');">
+            <span class="button-icon">📅</span>
+            <span class="button-text">행사 달력</span>
+        </div>
+        <div class="menu-button" onclick="alert('시설 위치 안내 페이지로 이동');">
+            <span class="button-icon">🗺️</span>
+            <span class="button-text">시설 안내</span>
+        </div>
+        <div class="menu-button" onclick="alert('공지사항 페이지로 이동');">
+            <span class="button-icon">📢</span>
+            <span class="button-text">학교 공지</span>
+        </div>
+        <div class="menu-button" onclick="alert('오늘의 식단 페이지로 이동');">
+            <span class="button-icon">🍚</span>
+            <span class="button-text">오늘의 식단</span>
+        </div>
+    </div>
+
+    <div class="info-section">
+        <div class="info-title">✨ 긴급 주요 알림</div>
+        <div class="info-content">
+            <p><strong>[D-Day] 5월 15일:</strong> 체육대회 우천 시 강당에서 진행 예정.</p>
+            <p><strong>[공지]</strong> 도서관 열람실 운영 시간이 20시까지 연장됩니다.</p>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
